@@ -60,6 +60,9 @@ export async function POST(request) {
     if (serviceClient && run?.id) {
       await failSourceIngestionRun(serviceClient, run.id, error);
     }
+    if (error?.code === "source_rights_not_approved") {
+      return jsonError(new ApiError(403, error.code, "신규 네이버 자료 저장은 이용권리 확인 전 중단됩니다."));
+    }
     if (error instanceof NaverBlogAdapterError) {
       return jsonError(new ApiError(error.status, error.code, error.message));
     }

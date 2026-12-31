@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import BlindEvaluationControl from "../../components/blind-evaluation-control.js";
 import NaverBlogSourceSearchForm from "../../components/naver-blog-source-search-form.js";
+import CommunitySourceCapabilities from "../../components/community-source-capabilities.js";
 import ThreadsSourceSearchForm from "../../components/threads-source-search-form.js";
 import { getBlindEvaluationProgress } from "../../../lib/sources/blind-evaluation.mjs";
 import { getDiscoveryQueryPlanSummary } from "../../../lib/sources/discovery-query-plan.mjs";
@@ -44,7 +45,7 @@ export default async function CuratorSourcesPage() {
     getSourceAdmissionStats(serviceClient),
   ]);
   const discoveryPlan = getDiscoveryQueryPlanSummary();
-  const naverConfigured = Boolean(process.env.NAVER_CLIENT_ID && process.env.NAVER_CLIENT_SECRET);
+
 
   return (
     <main className="curator-shell source-lab-shell">
@@ -135,8 +136,9 @@ export default async function CuratorSourcesPage() {
         <p className="source-lab-copy">Phase 15.5D semantic/Silver 코드는 재현성과 역사적 검증을 위해 남겨두지만, Source ingestion마다 외부 LLM을 호출하는 운영 경로로 사용하지 않습니다. 유료 Silver runner도 명시적 opt-in 없이는 실행되지 않습니다.</p>
       </section>
 
+      <CommunitySourceCapabilities />
       <section className="source-adapter-grid" aria-label="Source adapters">
-        <NaverBlogSourceSearchForm configured={naverConfigured} />
+        <NaverBlogSourceSearchForm configured={false} restricted />
         <ThreadsSourceSearchForm configured={Boolean(process.env.THREADS_ACCESS_TOKEN)} />
       </section>
 

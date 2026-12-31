@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 
-export default function NaverBlogSourceSearchForm({ configured }) {
+export default function NaverBlogSourceSearchForm({ configured, restricted = true }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
 
   async function submit(event) {
     event.preventDefault();
+    if (restricted) return;
     setPending(true);
     setError(null);
     setResult(null);
@@ -38,6 +39,8 @@ export default function NaverBlogSourceSearchForm({ configured }) {
       setPending(false);
     }
   }
+
+  if (restricted) return <section className="source-lab-panel"><h2>네이버 수집 중단</h2><p className="source-warning">기존 자료는 보존합니다. 새로운 자료 저장은 이용 권리 확인 전 중단됩니다.</p></section>;
 
   return (
     <section className="source-lab-panel" aria-labelledby="naver-blog-search-title">
