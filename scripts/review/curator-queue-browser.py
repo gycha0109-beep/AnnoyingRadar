@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   p.goto(source.resolve().as_uri());expect(p.locator('.card:visible')).to_have_count(25);assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   p.screenshot(path=out/f'curator-queue-{width}.png',full_page=False)
   p.locator('#status').select_option('blocked_by_existing_admission');expect(p.locator('.card:visible')).to_have_count(12)
-  p.locator('#status').select_option('needs_curator_review');expect(p.locator('.card:visible')).to_have_count(13)
+  p.locator('#status').select_option('blocked_source_policy' if 'stage2' in source.name else 'needs_curator_review');expect(p.locator('.card:visible')).to_have_count(13)
   p.locator('#status').select_option('');p.locator('#q').fill('구독');assert 0<p.locator('.card:visible').count()<25
   p.locator('.card:visible details summary').first.click();expect(p.locator('.card:visible details[open]')).to_have_count(1)
   c.close()
